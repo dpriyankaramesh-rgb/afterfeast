@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "afterfeast_desk",
+      "front_man": "afterfeast_assistant",
+      "aliases": [
+        "afterfeast_desk",
+        "afterfeast_assistant"
+      ],
+      "url": "afterfeast_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

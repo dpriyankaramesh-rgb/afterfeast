@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "mealshare_kitchen",
+      "front_man": "mealshare_assistant",
+      "aliases": [
+        "mealshare_kitchen",
+        "mealshare_assistant"
+      ],
+      "url": "mealshare_kitchen"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

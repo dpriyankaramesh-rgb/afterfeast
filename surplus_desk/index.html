@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AfterFeast · Surplus Desk</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="assistant.css" />
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <p class="muted">Open Agentic Web · demo town Marrow Point</p>
+      <h1 class="brand">AfterFeast</h1>
+      <p class="tagline">Cooked surplus finds its next table — people, then animals, then biogas — not the landfill.</p>
+      <p class="banner"><strong>Demo only.</strong> No real food is moved. For a true emergency or food-safety decision, call local services and follow licensed operators. This site shows how independent agentic websites can coordinate a waste cascade.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="ladder-heading">
+      <h2 id="ladder-heading">The cascade</h2>
+      <div class="ladder">
+        <span>1 · People — MealShare Community Kitchen</span>
+        <span>2 · Animals — PawPlate Animal Shelter</span>
+        <span>3 · Energy — BioFlare Digester</span>
+        <span>4 · Landfill — only non-organic leftovers</span>
+      </div>
+      <p class="muted">Code enforces cutoffs (4h for people, 12h for animals) and blocks foods unsafe for animals. The assistant only explains what the cascade computed.</p>
+    </section>
+
+    <div class="grid">
+      <section class="panel" aria-labelledby="log-heading">
+        <h2 id="log-heading">Log tonight's surplus</h2>
+        <form id="surplus-form">
+          <label>Dish or item
+            <input name="name" required maxlength="80" placeholder="Vegetable biryani" />
+          </label>
+          <label>Kind
+            <select name="kind">
+              <option value="cooked">Cooked</option>
+              <option value="raw">Raw / produce</option>
+              <option value="packaging">Packaging</option>
+              <option value="non_organic">Non-organic</option>
+            </select>
+          </label>
+          <label>Quantity (kg)
+            <input name="quantityKg" type="number" min="0.1" max="500" step="0.1" required value="20" />
+          </label>
+          <label>Cooked at
+            <input id="cookedAt" name="cookedAt" type="datetime-local" required />
+          </label>
+          <label>Tags (comma-separated)
+            <input name="tags" maxlength="120" placeholder="onion, dairy" />
+          </label>
+          <label class="row-check"><input name="spoiled" type="checkbox" /> Marked spoiled</label>
+          <div class="actions">
+            <button type="submit">Add to batch</button>
+            <button type="button" class="secondary" id="btn-clear-batch">Clear batch</button>
+          </div>
+          <p id="form-message" class="muted" role="status"></p>
+        </form>
+        <h3>Batch</h3>
+        <div id="batch-list"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="plan-heading">
+        <h2 id="plan-heading">Cascade plan</h2>
+        <div id="plan-panel"></div>
+        <div class="actions">
+          <button type="button" id="btn-plan-local">Preview with demo capacities</button>
+          <button type="button" id="btn-confirm-cascade">Confirm demo cascade</button>
+        </div>
+        <p id="confirm-status" class="muted"></p>
+        <p id="impact-totals"></p>
+        <p class="muted">Ask the assistant to query live partner capacities, then plan and confirm. Partner bookings open on each partner's own site.</p>
+      </section>
+    </div>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask AfterFeast</h2>
+      <p>Log surplus, ask MealShare / PawPlate / BioFlare what they can take, plan the cascade, and confirm a demo run.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose below. You confirm anything that cannot be undone. Partner sites each show a consent card before contact.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <footer>
+      <p>AfterFeast is a fictional demo for the Open Agentic Web Challenge. Partners: MealShare, PawPlate, BioFlare.</p>
+    </footer>
+  </main>
+</body>
+</html>

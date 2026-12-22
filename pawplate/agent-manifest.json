@@ -1,0 +1,63 @@
+{
+  "brand": "PawPlate Animal Shelter",
+  "networks": [
+    {
+      "name": "pawplate_shelter",
+      "front_man": "pawplate_assistant",
+      "hocon": "./pawplate_shelter.network.json",
+      "description": "Check feed capacity, forbidden foods, and reserve animal-safe surplus.",
+      "tags": ["agentified-website", "afterfeast", "animals"],
+      "sample_queries": [
+        "How much feed capacity do you have left?",
+        "Can you take 5 kg of plain rice?",
+        "Would you take chocolate cake?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local page actions only. AfterFeast calls this site; this site does not call peers."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pawplate_shelter",
+    "front_man": "pawplate_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#8a5a2b" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pawplate_shelter",
+        "front_man": "pawplate_assistant",
+        "aliases": ["pawplate_shelter", "pawplate_assistant"],
+        "url": "pawplate_shelter"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_shelter_state", "reserve_feed"]
+  }
+}

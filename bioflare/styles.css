@@ -1,0 +1,21 @@
+:root {
+  --bg: #eef2f6;
+  --ink: #1c2733;
+  --primary: #3d5a80;
+  --ns-primary: #3d5a80;
+  --ns-accent: #2f6f4e;
+  --line: #c9d3de;
+  font-family: "Source Serif 4", Palatino, "Palatino Linotype", serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(circle at 20% 0%, #dce7f2, var(--bg)); color: var(--ink); }
+.wrap { width: min(820px, 92vw); margin: 0 auto; padding: 2rem 0 3rem; }
+.brand { font-size: clamp(2rem, 5vw, 2.8rem); color: var(--primary); margin: 0; }
+.muted { color: #5a6675; }
+.panel { background: #f7fafc; border: 1px solid var(--line); border-radius: 12px; padding: 1rem; margin-top: 1rem; }
+label { display: block; margin-top: 0.6rem; }
+input { width: 100%; padding: 0.45rem; border-radius: 8px; border: 1px solid var(--line); font: inherit; }
+button { margin-top: 0.8rem; border: 0; border-radius: 999px; padding: 0.5rem 1rem; background: var(--primary); color: #fff; font: inherit; cursor: pointer; }
+.banner { background: #fff4e5; border: 1px solid #e8c48a; border-radius: 8px; padding: 0.7rem 0.9rem; }
+.assistant { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.assistant-note { color: #5a6675; font-size: 0.92rem; }

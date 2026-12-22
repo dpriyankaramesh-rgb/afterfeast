@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "bioflare_plant",
+      "front_man": "bioflare_assistant",
+      "aliases": [
+        "bioflare_plant",
+        "bioflare_assistant"
+      ],
+      "url": "bioflare_plant"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

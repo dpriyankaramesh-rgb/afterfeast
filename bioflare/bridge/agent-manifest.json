@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "bioflare_plant"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

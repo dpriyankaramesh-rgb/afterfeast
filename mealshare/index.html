@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MealShare Community Kitchen</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="assistant.css" />
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <p class="muted">AfterFeast partner · people tier</p>
+    <h1 class="brand">MealShare</h1>
+    <p>Community kitchen that turns safe cooked surplus into plated meals.</p>
+    <p class="banner"><strong>Demo only.</strong> Capacities reset when you reload. No real food is collected.</p>
+    <section class="panel">
+      <h2>Tonight's capacity</h2>
+      <p id="capacity"></p>
+      <label>Food label <input id="foodLabel" value="vegetable biryani" maxlength="80" /></label>
+      <label>kg to reserve <input id="kg" type="number" min="0.1" max="100" step="0.1" value="10" /></label>
+      <button type="button" id="btn-reserve">Reserve for meals</button>
+      <p id="msg" class="muted" role="status"></p>
+      <h3>Reservations</h3>
+      <div id="reservations"></div>
+    </section>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask MealShare</h2>
+      <p>Check remaining capacity and reserve cooked surplus for people meals.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose below. You confirm irreversible actions.</p>
+      <p id="assistant-status" role="status">Connecting the assistant…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

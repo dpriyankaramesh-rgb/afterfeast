@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PawPlate Animal Shelter</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="assistant.css" />
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <p class="muted">AfterFeast partner · animals tier</p>
+    <h1 class="brand">PawPlate</h1>
+    <p>Shelter that accepts animal-safe surplus AfterFeast cannot send to people.</p>
+    <p class="banner"><strong>Demo only.</strong> Forbidden foods are refused in code. No animals are fed from this page.</p>
+    <section class="panel">
+      <h2>Tonight's feed capacity</h2>
+      <p id="capacity"></p>
+      <label>Food label <input id="foodLabel" value="plain rice and dal" maxlength="80" /></label>
+      <label>kg to reserve <input id="kg" type="number" min="0.1" max="100" step="0.1" value="5" /></label>
+      <button type="button" id="btn-reserve">Reserve for animals</button>
+      <p id="msg" class="muted" role="status"></p>
+      <h3>Reservations</h3>
+      <div id="reservations"></div>
+    </section>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask PawPlate</h2>
+      <p>Check feed capacity, forbidden foods, and reserve animal-safe surplus.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose below.</p>
+      <p id="assistant-status" role="status">Connecting the assistant…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

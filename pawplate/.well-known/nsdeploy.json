@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pawplate_shelter",
+      "front_man": "pawplate_assistant",
+      "aliases": [
+        "pawplate_shelter",
+        "pawplate_assistant"
+      ],
+      "url": "pawplate_shelter"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
